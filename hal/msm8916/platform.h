@@ -335,6 +335,8 @@ enum {
 #define PLATFORM_DEFAULT_EXTERNAL_CODEC_MIC_COUNT 4
 #define PLATFORM_DEFAULT_MIC_COUNT 2
 
+#define AUDIO_MAKE_STRING_FROM_ENUM(X)   { #X, X }
+
 #define LIB_CSD_CLIENT "libcsd-client.so"
 /* CSD-CLIENT related functions */
 typedef int (*init_t)();

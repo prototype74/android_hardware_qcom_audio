@@ -24,6 +24,12 @@
 #define CODEC_BACKEND_DEFAULT_BIT_WIDTH 16
 #define CODEC_BACKEND_DEFAULT_SAMPLE_RATE 48000
 
+struct mic_info {
+    char device_id[AUDIO_MICROPHONE_ID_MAX_LEN];
+    size_t channel_count;
+    audio_microphone_channel_mapping_t channel_mapping[AUDIO_CHANNEL_COUNT_MAX];
+};
+
 enum card_status_t;
 
 void *platform_init(struct audio_device *adev);
@@ -91,7 +97,7 @@ bool platform_sound_trigger_usecase_needs_event(audio_usecase_t uc_id);
 int platform_set_snd_device_backend(snd_device_t snd_device, const char * backend);
 
 /* From platform_info_parser.c */
-int platform_info_init(const char *filename);
+int platform_info_init(const char *filename, void *platform);
 
 void platform_snd_card_update(void *platform, card_status_t scard_status);
 struct audio_offload_info_t;
@@ -129,4 +135,16 @@ int platform_get_wsa_mode(void *adev);
 void platform_set_gsm_mode(void *platform, bool enable);
 int platform_get_max_mic_count(void *platform);
 bool platform_supports_true_32bit();
+
+bool platform_set_microphone_characteristic(void *platform,
+                                            struct audio_microphone_characteristic_t mic);
+bool platform_set_microphone_map(void *platform, snd_device_t in_snd_device,
+                                 const struct mic_info *info);
+int platform_get_microphones(void *platform,
+                             struct audio_microphone_characteristic_t *mic_array,
+                             size_t *mic_count);
+int platform_get_active_microphones(void *platform, unsigned int channels,
+                                    audio_usecase_t usecase,
+                                    struct audio_microphone_characteristic_t *mic_array,
+                                    size_t *mic_count);
 #endif // AUDIO_PLATFORM_API_H
