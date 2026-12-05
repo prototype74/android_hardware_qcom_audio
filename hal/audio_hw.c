@@ -295,7 +295,7 @@ static int check_and_set_gapless_mode(struct audio_device *adev, bool enable_gap
     struct mixer_ctl *ctl;
 
     ALOGV("%s:", __func__);
-    gapless_enabled = property_get_bool("audio.offload.gapless.enabled", false);
+    gapless_enabled = property_get_bool("vendor.audio.offload.gapless.enabled", false);
 
     /*Disable gapless if its AV playback*/
     gapless_enabled = gapless_enabled && enable_gapless;
@@ -1616,7 +1616,7 @@ int start_output_stream(struct stream_out *out)
                 audio_extn_dolby_update_passt_stream_configuration(adev, out);
             }
         }
-        property_get("audio.use.hdmi.sink.cap", prop_value, NULL);
+        property_get("vendor.audio.use.hdmi.sink.cap", prop_value, NULL);
         if (!strncmp("true", prop_value, 4)) {
             sink_channels = platform_edid_get_max_channels(out->dev->platform);
             ALOGD("%s: set HDMI channel count[%d] based on sink capability",
@@ -4453,7 +4453,7 @@ static int adev_open(const hw_module_t *module, const char *name,
         }
     }
 
-    adev->multi_offload_enable = property_get_bool("audio.offload.multiple.enabled", false);
+    adev->multi_offload_enable = property_get_bool("vendor.audio.offload.multiple.enabled", false);
 
     pthread_mutex_unlock(&adev_init_lock);
 

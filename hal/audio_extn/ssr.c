@@ -538,7 +538,7 @@ int32_t audio_extn_ssr_init(struct stream_in *in, int num_out_chan)
 
     pthread_mutex_unlock(&ssrmod.ssr_process_lock);
 
-    property_get("ssr.pcmdump",c_multi_ch_dump,"0");
+    property_get("vendor.audio.ssr.pcmdump",c_multi_ch_dump,"0");
     if (0 == strncmp("true", c_multi_ch_dump, sizeof("ssr.dump-pcm"))) {
         /* Remember to change file system permission of data(e.g. chmod 777 data/),
           otherwise, fopen may fail */

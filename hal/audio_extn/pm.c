@@ -72,7 +72,7 @@ int audio_extn_pm_vote(void)
        ALOGD("%s: Voting for subsystem power up", __func__);
        pm_client_connect(audio_ss.pm_handle);
 
-       if (property_get("sys.audio.init", halPropVal, NULL)) {
+       if (property_get("vendor.audio.sys.init", halPropVal, NULL)) {
            prop_unload_image = !(strncmp("false", halPropVal, sizeof("false")));
        }
        /*
@@ -88,7 +88,7 @@ int audio_extn_pm_vote(void)
                ALOGD("%s: write to sysfs to unload image", __func__);
                err = write(intfd, UNLOAD_IMAGE, 1);
                close(intfd);
-               property_set("sys.audio.init", "true");
+               property_set("vendor.audio.sys.init", "true");
           }
        }
     }

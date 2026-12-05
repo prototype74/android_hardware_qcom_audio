@@ -1473,7 +1473,7 @@ int platform_acdb_init(void *platform)
     else
         get_cvd_version(cvd_version, my_data->adev);
 
-    property_get("audio.ds1.metainfo.key",value,"0");
+    property_get("vendor.audio.ds1.metainfo.key",value,"0");
     key = atoi(value);
     snd_card_name = mixer_get_name(my_data->adev->mixer);
     acdb_snd_card_name = get_snd_card_name_for_acdb_loader(snd_card_name);
