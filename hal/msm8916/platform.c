@@ -524,8 +524,10 @@ static const char * const device_table[SND_DEVICE_MAX] = {
     [SND_DEVICE_OUT_LOOPBACK_HEADSET] = "loopback-headset",
     [SND_DEVICE_IN_VOLTE_MAIN_MIC] = "VoLTE-voice-main-mic",
     [SND_DEVICE_IN_VOLTE_HEADSET_MIC] = "VoLTE-voice-headset-mic",
+    [SND_DEVICE_IN_VOLTE_SPEAKER_MIC] = "VoLTE-voice-sub-mic",
     [SND_DEVICE_IN_VOICE_CP2_MAIN_MIC] = "voice-call-cp2-main-mic",
     [SND_DEVICE_IN_VOICE_CP2_HEADSET_MIC] = "voice-call-cp2-headset-mic",
+    [SND_DEVICE_IN_VOICE_CP2_SPEAKER_MIC] = "voice-call-cp2-sub-mic",
     [SND_DEVICE_IN_LOOPBACK_MAIN_MIC] = "loopback-main-mic",
     [SND_DEVICE_IN_LOOPBACK_HEADSET_MIC] = "loopback-headset-mic",
 #endif
@@ -669,8 +671,10 @@ static int acdb_device_table[SND_DEVICE_MAX] = {
     [SND_DEVICE_OUT_VOICE_CP2_SPEAKER_EXTRA_VOL] = 14,
     [SND_DEVICE_IN_VOLTE_MAIN_MIC] = 4,
     [SND_DEVICE_IN_VOLTE_HEADSET_MIC] = 8,
+    [SND_DEVICE_IN_VOLTE_SPEAKER_MIC] = 11,
     [SND_DEVICE_IN_VOICE_CP2_MAIN_MIC] = 4,
     [SND_DEVICE_IN_VOICE_CP2_HEADSET_MIC] = 8,
+    [SND_DEVICE_IN_VOICE_CP2_SPEAKER_MIC] = 11,
 #endif
 };
 
@@ -3043,9 +3047,9 @@ snd_device_t platform_get_input_snd_device(void *platform, audio_devices_t out_d
             } else {
 #ifdef SEC_AUDIO_ENABLED
                 if (adev->sec_call_state & SEC_CALL_STATE_VOLTE_VOICE)
-                    snd_device = SND_DEVICE_IN_VOLTE_MAIN_MIC;
+                    snd_device = SND_DEVICE_IN_VOLTE_SPEAKER_MIC;
                 else if (adev->sec_phone_type == 1)
-                    snd_device = SND_DEVICE_IN_VOICE_CP2_MAIN_MIC;
+                    snd_device = SND_DEVICE_IN_VOICE_CP2_SPEAKER_MIC;
                 else
 #endif
                 snd_device = SND_DEVICE_IN_VOICE_SPEAKER_MIC;
