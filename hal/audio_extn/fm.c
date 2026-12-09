@@ -308,13 +308,13 @@ void audio_extn_fm_set_parameters(struct audio_device *adev,
 
 #ifdef SEC_AUDIO_ENABLED
     // Samsung FM Radio uses different parameter keys
-    ret = str_parms_get_str(parms, "fm_radio_volume", value, sizeof(value));
+    ret = str_parms_get_str(parms, "fm_radio_mode", value, sizeof(value));
     if (ret >= 0) {
-        if (!strncmp(value, "on", 2)) {
+        if (!strcmp(value, "on")) {
             if (!fmmod.is_fm_running) {
                 fm_start(adev);
             }
-        } else {
+        } else if (!strcmp(value, "off")) {
             if (fmmod.is_fm_running) {
                 fm_set_volume(adev, 0, false);
                 usleep(FM_LOOPBACK_DRAIN_TIME_MS*1000);
@@ -323,10 +323,10 @@ void audio_extn_fm_set_parameters(struct audio_device *adev,
         }
     }
 
-    ret = str_parms_get_str(parms, "FMRadioVol", value, sizeof(value));
+    ret = str_parms_get_str(parms, "fm_radio_volume", value, sizeof(value));
     if (ret >= 0) {
         if (sscanf(value, "%f", &vol) == 1) {
-            ALOGD("%s: FMRadioVol=%f", __func__, vol);
+            ALOGD("%s: fm_radio_volume=%f", __func__, vol);
             fm_set_volume(adev, vol, true);
         }
     }
